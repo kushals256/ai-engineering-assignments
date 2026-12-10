@@ -1,0 +1,79 @@
+
+> trace
+> node scripts/trace-demo.js --stub
+
+
+=== Stage 1: stateless (stub) ===
+[model input] stateless: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+<- HTTP 200 {"response":"[stub echo] My preferred language is JavaScript."}
+
+[model input] stateless: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Which language do I prefer?"
+<- HTTP 200 {"response":"[stub echo] Which language do I prefer?"}
+
+=== Stage 2: one global array (two different 'chats' share it) ===
+[model input] global-array: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Chat A: my preferred language is JavaScript."
+<- HTTP 200 {"response":"[stub echo] Chat A: my preferred language is JavaScript.","sharedHistoryLength":2}
+
+[model input] global-array: 4 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Chat A: my preferred language is JavaScript."
+  2. assistant "[stub echo] Chat A: my preferred language is JavaScript."
+  3. user      "Chat B: my preferred language is Python."
+<- HTTP 200 {"response":"[stub echo] Chat B: my preferred language is Python.","sharedHistoryLength":4}
+
+[model input] global-array: 6 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Chat A: my preferred language is JavaScript."
+  2. assistant "[stub echo] Chat A: my preferred language is JavaScript."
+  3. user      "Chat B: my preferred language is Python."
+  4. assistant "[stub echo] Chat B: my preferred language is Python."
+  5. user      "Chat B: which language do I prefer?"
+<- HTTP 200 {"response":"[stub echo] Chat B: which language do I prefer?","sharedHistoryLength":6}
+
+=== Stage 3: Map keyed by conversation ID ===
+[model input] conversation chat-a: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+<- HTTP 200 {"conversationId":"chat-a","response":"[stub echo] My preferred language is JavaScript."}
+
+[model input] conversation chat-b: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is Python."
+<- HTTP 200 {"conversationId":"chat-b","response":"[stub echo] My preferred language is Python."}
+
+[model input] conversation chat-a: 4 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+  2. assistant "[stub echo] My preferred language is JavaScript."
+  3. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"chat-a","response":"[stub echo] Which language do I prefer?"}
+
+[model input] conversation chat-b: 4 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is Python."
+  2. assistant "[stub echo] My preferred language is Python."
+  3. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"chat-b","response":"[stub echo] Which language do I prefer?"}
+
+(cleared chat-a)
+
+[model input] conversation chat-a: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"chat-a","response":"[stub echo] Which language do I prefer?"}
+
+[model input] conversation chat-b: 6 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is Python."
+  2. assistant "[stub echo] My preferred language is Python."
+  3. user      "Which language do I prefer?"
+  4. assistant "[stub echo] Which language do I prefer?"
+  5. user      "Simplify your previous answer."
+<- HTTP 200 {"conversationId":"chat-b","response":"[stub echo] Simplify your previous answer."}
+

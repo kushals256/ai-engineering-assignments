@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #1d2433; background: #f4f6fa; }
+button { font: inherit; border: 0; border-radius: 8px; padding: 0.55rem 0.9rem; background: #2f5bea; color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secondary { background: #e3e8f4; color: #1d2433; }
+button.danger { background: #c8384a; }
+.layout { display: grid; grid-template-columns: 260px 1fr; height: 100vh; }
+.sidebar { background: #141a2a; color: #d9def0; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto; }
+.brand { font-weight: 700; font-size: 1.2rem; color: #fff; }
+.sidebar nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.chat-item { background: transparent; color: #d9def0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-item.active { background: #2a3350; color: #fff; }
+.mode, .hint { font-size: 0.8rem; color: #9aa4c2; margin: 0; }
+.chat { display: flex; flex-direction: column; min-width: 0; }
+.chat header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.5rem; background: #fff; border-bottom: 1px solid #e3e8f4; }
+.chat h1 { margin: 0; font-size: 1.1rem; }
+.conv-id { font-size: 0.75rem; color: #66708a; }
+.actions { display: flex; gap: 0.5rem; }
+.messages { flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.bubble { max-width: 75%; padding: 0.75rem 1rem; border-radius: 12px; background: #fff; border: 1px solid #e3e8f4; }
+.bubble p { margin: 0.25rem 0 0; white-space: pre-wrap; }
+.bubble.user { align-self: flex-end; background: #e6edff; border-color: #c8d6ff; }
+.bubble.failed { border-color: #c8384a; }
+.bubble.failed small { color: #c8384a; }
+.typing { color: #66708a; font-style: italic; }
+.empty { color: #66708a; }
+.error { margin: 0 1.5rem; padding: 0.6rem 0.9rem; background: #fde8eb; color: #8f1d2c; border-radius: 8px; }
+form { display: flex; gap: 0.75rem; padding: 1rem 1.5rem; background: #fff; border-top: 1px solid #e3e8f4; }
+textarea { flex: 1; min-height: 3rem; resize: vertical; font: inherit; padding: 0.6rem; border: 1px solid #ccd3e4; border-radius: 8px; }

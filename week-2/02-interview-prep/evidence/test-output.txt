@@ -1,0 +1,119 @@
+
+> test
+> node --test --test-concurrency=1 test/*.test.js
+
+TAP version 13
+# Subtest: POST /api/profiles creates a valid profile (201) and GET lists it
+ok 1 - POST /api/profiles creates a valid profile (201) and GET lists it
+  ---
+  duration_ms: 194.908417
+  type: 'test'
+  ...
+# Subtest: POST /api/profiles rejects bad level, empty topics and blank role with 400
+ok 2 - POST /api/profiles rejects bad level, empty topics and blank role with 400
+  ---
+  duration_ms: 10.552625
+  type: 'test'
+  ...
+# Subtest: malformed JSON body returns 400
+ok 3 - malformed JSON body returns 400
+  ---
+  duration_ms: 3.850667
+  type: 'test'
+  ...
+# Subtest: generate: Frontend profile, 5 questions -> PracticeSet persisted with saved profile in prompt
+ok 4 - generate: Frontend profile, 5 questions -> PracticeSet persisted with saved profile in prompt
+  ---
+  duration_ms: 10.2965
+  type: 'test'
+  ...
+# Subtest: generate: Beginner and Advanced profiles send their own level to the model
+ok 5 - generate: Beginner and Advanced profiles send their own level to the model
+  ---
+  duration_ms: 9.895875
+  type: 'test'
+  ...
+# Subtest: generate: invalid counts return 400 with no model call
+ok 6 - generate: invalid counts return 400 with no model call
+  ---
+  duration_ms: 6.507458
+  type: 'test'
+  ...
+# Subtest: generate: missing profile -> 404 and invalid id -> 400, no model call
+ok 7 - generate: missing profile -> 404 and invalid id -> 400, no model call
+  ---
+  duration_ms: 2.214792
+  type: 'test'
+  ...
+# Model call failed: Error provider down
+# Subtest: generate: provider error -> 502 and no PracticeSet created
+ok 8 - generate: provider error -> 502 and no PracticeSet created
+  ---
+  duration_ms: 3.727875
+  type: 'test'
+  ...
+# Subtest: generate: empty model output -> 502 and nothing saved
+ok 9 - generate: empty model output -> 502 and nothing saved
+  ---
+  duration_ms: 2.856875
+  type: 'test'
+  ...
+# Subtest: review: success saves AnswerReview with feedback, rubric and delimited answer
+ok 10 - review: success saves AnswerReview with feedback, rubric and delimited answer
+  ---
+  duration_ms: 8.198625
+  type: 'test'
+  ...
+# Subtest: review: injection answer stays inside the delimiter and cannot close it early
+ok 11 - review: injection answer stays inside the delimiter and cannot close it early
+  ---
+  duration_ms: 5.354166
+  type: 'test'
+  ...
+# Subtest: review: coding rubric uses different criteria and is stored on the review
+ok 12 - review: coding rubric uses different criteria and is stored on the review
+  ---
+  duration_ms: 2.780666
+  type: 'test'
+  ...
+# Subtest: review: validation errors return 400 before any model call
+ok 13 - review: validation errors return 400 before any model call
+  ---
+  duration_ms: 2.967583
+  type: 'test'
+  ...
+# Subtest: review: missing profile -> 404, no model call
+ok 14 - review: missing profile -> 404, no model call
+  ---
+  duration_ms: 1.304833
+  type: 'test'
+  ...
+# Model call failed: Error quota
+# Subtest: review: provider error -> 502 and no AnswerReview created
+ok 15 - review: provider error -> 502 and no AnswerReview created
+  ---
+  duration_ms: 2.334792
+  type: 'test'
+  ...
+# Unhandled error: Error simulated Mongo failure
+# Subtest: review: database error on save -> 500
+ok 16 - review: database error on save -> 500
+  ---
+  duration_ms: 2.392917
+  type: 'test'
+  ...
+# Subtest: GET /api/profiles/:id/reviews returns saved reviews (refresh survives), 404/400 otherwise
+ok 17 - GET /api/profiles/:id/reviews returns saved reviews (refresh survives), 404/400 otherwise
+  ---
+  duration_ms: 7.349708
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 557.900166

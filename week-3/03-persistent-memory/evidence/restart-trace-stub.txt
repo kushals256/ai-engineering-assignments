@@ -1,0 +1,29 @@
+
+> trace
+> node scripts/restart-demo.js --stub
+
+MongoDB connected: week3-tutor-demo
+
+=== Before restart ===
+[model input] conversation restart-demo-1796895656220: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+<- HTTP 200 {"conversationId":"restart-demo-1796895656220","response":"[stub echo] My preferred language is JavaScript."}
+
+messages stored for restart-demo-1796895656220: 2
+MongoDB connected: week3-tutor-demo
+
+=== After restart (new process state, same database) ===
+[model input] conversation restart-demo-1796895656220: 4 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+  2. assistant "[stub echo] My preferred language is JavaScript."
+  3. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"restart-demo-1796895656220","response":"[stub echo] Which language do I prefer?"}
+
+[model input] conversation restart-demo-1796895656220-other: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"restart-demo-1796895656220-other","response":"[stub echo] Which language do I prefer?"}
+
+messages stored for restart-demo-1796895656220: 4

@@ -1,0 +1,124 @@
+
+> test
+> node --test --test-concurrency=1 test/*.test.js
+
+TAP version 13
+# Subtest: POST /api/rubrics creates the mock rubric (201); GET lists it
+ok 1 - POST /api/rubrics creates the mock rubric (201); GET lists it
+  ---
+  duration_ms: 160.822542
+  type: 'test'
+  ...
+# Subtest: POST /api/rubrics rejects empty criteria, criteria without description and blank title (400)
+ok 2 - POST /api/rubrics rejects empty criteria, criteria without description and blank title (400)
+  ---
+  duration_ms: 8.884792
+  type: 'test'
+  ...
+# Subtest: POST /api/submissions creates a pending submission; ignores client-supplied status
+ok 3 - POST /api/submissions creates a pending submission; ignores client-supplied status
+  ---
+  duration_ms: 13.596375
+  type: 'test'
+  ...
+# Subtest: POST /api/submissions validation: 400 bad fields / bad id, 404 missing rubric
+ok 4 - POST /api/submissions validation: 400 bad fields / bad id, 404 missing rubric
+  ---
+  duration_ms: 9.318
+  type: 'test'
+  ...
+# Subtest: generate review: draft created and not approved automatically; prompt separates rubric and submission
+ok 5 - generate review: draft created and not approved automatically; prompt separates rubric and submission
+  ---
+  duration_ms: 5.943833
+  type: 'test'
+  ...
+# Subtest: injection comment stays inside the untrusted block; system prompt keeps the rubric authoritative
+ok 6 - injection comment stays inside the untrusted block; system prompt keeps the rubric authoritative
+  ---
+  duration_ms: 4.994959
+  type: 'test'
+  ...
+# Subtest: submission tags inside student text are neutralised
+ok 7 - submission tags inside student text are neutralised
+  ---
+  duration_ms: 4.050792
+  type: 'test'
+  ...
+# Subtest: summary only: prompt says no code excerpt and asks for insufficient evidence
+ok 8 - summary only: prompt says no code excerpt and asks for insufficient evidence
+  ---
+  duration_ms: 5.092667
+  type: 'test'
+  ...
+# Subtest: generate review: missing submission 404, invalid id 400, both without a model call
+ok 9 - generate review: missing submission 404, invalid id 400, both without a model call
+  ---
+  duration_ms: 3.599125
+  type: 'test'
+  ...
+# Subtest: generate review: submission whose rubric was deleted -> 404, no model call
+ok 10 - generate review: submission whose rubric was deleted -> 404, no model call
+  ---
+  duration_ms: 4.336458
+  type: 'test'
+  ...
+# Model call failed: Error 503 from provider
+# Subtest: provider failure or empty output -> 502 and no review created
+ok 11 - provider failure or empty output -> 502 and no review created
+  ---
+  duration_ms: 5.823
+  type: 'test'
+  ...
+# Unhandled error: Error simulated Mongo failure
+# Subtest: database error while saving the review -> 500
+ok 12 - database error while saving the review -> 500
+  ---
+  duration_ms: 3.750375
+  type: 'test'
+  ...
+# Subtest: edit then approve: final text saved separately, status approved, submission reviewed
+ok 13 - edit then approve: final text saved separately, status approved, submission reviewed
+  ---
+  duration_ms: 7.747292
+  type: 'test'
+  ...
+# Subtest: approve twice -> 409 and the first approved text is kept
+ok 14 - approve twice -> 409 and the first approved text is kept
+  ---
+  duration_ms: 6.730459
+  type: 'test'
+  ...
+# Subtest: concurrent approvals: exactly one succeeds
+ok 15 - concurrent approvals: exactly one succeeds
+  ---
+  duration_ms: 7.030709
+  type: 'test'
+  ...
+# Subtest: approve validation: blank/too long/missing finalFeedback 400, bad id 400, missing review 404
+ok 16 - approve validation: blank/too long/missing finalFeedback 400, bad id 400, missing review 404
+  ---
+  duration_ms: 7.112333
+  type: 'test'
+  ...
+# Subtest: bonus: second draft after approval does not overwrite the approved review
+ok 17 - bonus: second draft after approval does not overwrite the approved review
+  ---
+  duration_ms: 8.623625
+  type: 'test'
+  ...
+# Subtest: GET /api/submissions/:id/reviews: 400 bad id, 404 missing submission
+ok 18 - GET /api/submissions/:id/reviews: 400 bad id, 404 missing submission
+  ---
+  duration_ms: 1.659458
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 524.283292

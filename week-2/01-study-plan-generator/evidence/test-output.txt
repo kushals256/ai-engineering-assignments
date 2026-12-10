@@ -1,0 +1,26 @@
+ok 1 - deadline 4 days after today gives 5 inclusive days and 7.5 hours at 1.5 h/day
+ok 2 - deadline today is a one-day plan regardless of time of day
+ok 3 - past deadline is rejected
+ok 4 - 30 days is allowed, 31 is rejected
+ok 5 - crosses month and year boundaries
+ok 6 - availableHours avoids floating point noise
+ok 7 - invalid dates throw
+ok 8 - seeded React goal: preview returns 5 days and 7.5 hours, prompt has the facts
+ok 9 - deadline today -> one-day plan
+ok 10 - past deadline -> 400 and the model is not invoked
+ok 11 - over 30 days -> 400 and the model is not invoked
+ok 12 - preview and regenerate create no StudyPlan documents
+ok 13 - confirm saves one ai plan with the right goalId and does not call the model
+ok 14 - goal edited after preview -> 409 on confirm, nothing saved
+ok 15 - invalid id -> 400, unknown id -> 404 (preview and confirm)
+ok 16 - malformed JSON body -> 400
+ok 17 - empty model answer -> 502 and no saved plan
+ok 18 - model error -> 502 and no saved plan
+ok 19 - confirm rejects blank, oversized and missing-version drafts with 400
+ok 20 - confirm revalidates the date window (deadline passed since preview) -> 400
+ok 21 - bonus: confirming the same previewId twice -> 409, still one plan
+ok 22 - database error -> 500
+ok 23 - manual plans without previewId still save (sparse index)
+# tests 23
+# pass 23
+# fail 0
