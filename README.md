@@ -46,8 +46,11 @@ Run `npm test` in any of these. The tests use stub or scripted models, so they n
 
 ## Evidence
 
+All live evidence was produced with Google Gemini (`gemini-3.5-flash-lite`): LangChain `ChatGoogle` in every app, and the native Google Gen AI SDK (`@google/genai`) in Week 1 #01. Web search in Week 1 #03 and #06 uses Tavily.
+
 Every assignment folder has an `evidence/` folder with live responses for all acceptance-test requests, server logs showing tool execution, and `npm test` output:
 
 - Week 1: `week-1/evidence/01.md` ... `06.md` and `server-0N.log` (re-run: start the servers, then `npm run smoke`)
 - Week 2: `evidence/` in each assignment (re-run: `npm run smoke` in `server/`)
+- Week 2 and Week 3 #02: `evidence/screenshots/` with the React pages in use
 - Week 3: `evidence/*-live.txt`, showing the exact model input at every step and the replies (re-run: `npm run trace`)

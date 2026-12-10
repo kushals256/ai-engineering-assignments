@@ -1,0 +1,373 @@
+{
+  "ranAt": "2026-12-10T16:14:26.723Z",
+  "base": "http://localhost:8001/api",
+  "log": [
+    {
+      "name": "create seeded React goal",
+      "request": {
+        "method": "POST",
+        "path": "/goals",
+        "body": {
+          "subject": "React",
+          "topics": [
+            "Hooks",
+            "Routing",
+            "Redux"
+          ],
+          "deadline": "2026-12-14",
+          "hoursPerDay": 1.5,
+          "proficiency": "Beginner"
+        }
+      },
+      "status": 201,
+      "response": {
+        "subject": "React",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2026-12-14T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner",
+        "status": "active",
+        "_id": "6b1acfe2d9c0f9d96a98827b",
+        "createdAt": "2026-12-10T16:14:26.753Z",
+        "updatedAt": "2026-12-10T16:14:26.753Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "preview React goal (expect 200, 5 days, 7.5 h)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "6b1acfe2d9c0f9d96a98827b"
+        }
+      },
+      "status": 200,
+      "response": {
+        "goalId": "6b1acfe2d9c0f9d96a98827b",
+        "days": 5,
+        "availableHours": 7.5,
+        "goalVersion": "2026-12-10T16:14:26.753Z",
+        "previewId": "756248e9-f1b3-4209-a8d8-5ef245b6c666",
+        "generatedPlan": "Day 1: 2026-12-10\nLearning Objectives: Understand foundational React state concepts and master basic React Hooks (useState and useEffect).\nTime Allocation:\n- 0:00 - 0:30: Introduction to React state and the Rules of Hooks.\n- 0:30 - 1:00: Deep dive into useState and useEffect with practical examples.\n- 1:00 - 1:20: Practical Exercise: Build a simple counter and data-fetching component.\n- 1:20 - 1:30: Daily revision and self-assessment on basic hooks.\n\nDay 2: 2026-12-11\nLearning Objectives: Explore advanced built-in React Hooks (useContext and useReducer) for complex state management.\nTime Allocation:\n- 0:00 - 0:30: Learn how useContext solves prop drilling.\n- 0:30 - 1:00: Understand useReducer as an alternative to useState for complex logic.\n- 1:00 - 1:20: Practical Exercise: Create a theme switcher using useContext and a shopping cart state using useReducer.\n- 1:20 - 1:30: Daily revision and self-assessment on advanced hooks.\n\nDay 3: 2026-12-12\nLearning Objectives: Introduce Single Page Application routing using React Router (setup, routes, and links).\nTime Allocation:\n- 0:00 - 0:30: Understand client-side routing and install React Router.\n- 0:30 - 1:00: Configure BrowserRouter, Routes, Route, and Link components.\n- 1:00 - 1:20: Practical Exercise: Set up a multi-page layout with a Home, About, and Contact page.\n- 1:20 - 1:30: Daily revision and self-assessment on basic routing.\n\nDay 4: 2026-12-13\nLearning Objectives: Master global state management using Redux Toolkit (Store, Slices, and Async Thunks).\nTime Allocation:\n- 0:00 - 0:30: Introduction to Redux architecture and Redux Toolkit setup.\n- 0:30 - 1:00: Creating slices, reducers, and dispatching actions.\n- 1:00 - 1:20: Practical Exercise: Build a global todo list utilizing Redux Toolkit store and useDispatch/useSelector hooks.\n- 1:20 - 1:30: Daily revision and self-assessment on Redux fundamentals.\n\nDay 5: 2026-12-14\nLearning Objectives: Comprehensive review, integration of Hooks, Routing, and Redux, and final self-assessment.\nTime Allocation:\n- 0:00 - 0:30: Review core concepts of Hooks, React Router, and Redux Toolkit.\n- 0:30 - 1:00: Final Integration Exercise: Review and refactor previous code snippets to ensure best practices.\n- 1:00 - 1:30: Final self-assessment quiz and wrap-up of the entire 5-day study plan."
+      }
+    },
+    {
+      "name": "regenerate React goal (expect 200)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "6b1acfe2d9c0f9d96a98827b"
+        }
+      },
+      "status": 200,
+      "response": {
+        "goalId": "6b1acfe2d9c0f9d96a98827b",
+        "days": 5,
+        "availableHours": 7.5,
+        "goalVersion": "2026-12-10T16:14:26.753Z",
+        "previewId": "c71f82d1-d118-47b2-891a-aed70a7a173d",
+        "generatedPlan": "Day 1: 2026-12-10\nLearning Objectives: Understand foundational React concepts and master basic React Hooks (useState and useEffect).\nTime Allocation:\n- 08:00 PM - 08:30 PM: Review component lifecycle and study useState Hook syntax and use cases.\n- 08:30 PM - 09:00 PM: Study useEffect Hook for side effects, dependency arrays, and cleanup functions.\n- 09:00 PM - 09:20 PM: Practical Exercise - Build a simple counter and a window-width tracker using useState and useEffect.\n- 09:20 PM - 09:30 PM: Daily Revision & Self-Assessment - Quiz yourself on when to use dependency arrays in useEffect.\n\nDay 2: 2026-12-11\nLearning Objectives: Master advanced React Hooks (useContext and useReducer) for state management.\nTime Allocation:\n- 08:00 PM - 08:30 PM: Study useContext Hook to avoid prop drilling and manage global theme or user state.\n- 08:30 PM - 09:00 PM: Study useReducer Hook for handling complex state logic.\n- 09:00 PM - 09:20 PM: Practical Exercise - Create a mini shopping cart or form validator combining useContext and useReducer.\n- 09:20 PM - 09:30 PM: Daily Revision & Self-Assessment - Compare when to choose useState versus useReducer.\n\nDay 3: 2026-12-12\nLearning Objectives: Introduction to Single Page Applications and React Router setup and basic navigation.\nTime Allocation:\n- 08:00 PM - 08:30 PM: Study React Router installation, BrowserRouter, Routes, Route, and Link components.\n- 08:30 PM - 09:00 PM: Learn how to handle URL parameters (useParams) and navigation hooks (useNavigate).\n- 09:00 PM - 09:20 PM: Practical Exercise - Build a multi-page website with Home, About, and Product Detail dynamic pages.\n- 09:20 PM - 09:30 PM: Daily Revision & Self-Assessment - Test your navigation logic and verify URL parameter extraction.\n\nDay 4: 2026-12-13\nLearning Objectives: Introduction to global state management with Redux Toolkit.\nTime Allocation:\n- 08:00 PM - 08:30 PM: Understand Redux core concepts (Store, Actions, Reducers) and Redux Toolkit (configureStore, createSlice).\n- 08:30 PM - 09:00 PM: Learn how to connect Redux to React components using useSelector and useDispatch hooks.\n- 09:00 PM - 09:20 PM: Practical Exercise - Implement a global todo list or counter using Redux Toolkit slices.\n- 09:20 PM - 09:30 PM: Daily Revision & Self-Assessment - Review the data flow loop in Redux Toolkit.\n\nDay 5: 2026-12-14\nLearning Objectives: Comprehensive review, integration of Hooks, Routing, and Redux, and final self-assessment.\nTime Allocation:\n- 08:00 PM - 08:40 PM: Comprehensive Revision - Go over notes and code snippets for Hooks, Routing, and Redux.\n- 08:40 PM - 09:20 PM: Practical Exercise - Build a mini integrated application featuring a protected route, Redux global state, and custom Hook logic.\n- 09:20 PM - 09:30 PM: Final Self-Assessment - Evaluate your confidence across all topics and identify areas for future practice."
+      }
+    },
+    {
+      "name": "ai plans before/after preview+regenerate",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "name": "create goal due today",
+      "request": {
+        "method": "POST",
+        "path": "/goals",
+        "body": {
+          "subject": "React (due today)",
+          "topics": [
+            "Hooks",
+            "Routing",
+            "Redux"
+          ],
+          "deadline": "2026-12-10",
+          "hoursPerDay": 1.5,
+          "proficiency": "Beginner"
+        }
+      },
+      "status": 201,
+      "response": {
+        "subject": "React (due today)",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2026-12-10T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner",
+        "status": "active",
+        "_id": "6b1acfe9d9c0f9d96a988281",
+        "createdAt": "2026-12-10T16:14:33.615Z",
+        "updatedAt": "2026-12-10T16:14:33.615Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "preview deadline today (expect 200, 1 day)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "6b1acfe9d9c0f9d96a988281"
+        }
+      },
+      "status": 200,
+      "response": {
+        "goalId": "6b1acfe9d9c0f9d96a988281",
+        "days": 1,
+        "availableHours": 1.5,
+        "goalVersion": "2026-12-10T16:14:33.615Z",
+        "previewId": "9b4b1b88-19ae-45d6-9230-23b2e00aac68",
+        "generatedPlan": "Day 1: 2026-12-10\n\nLearning Objectives:\n- Understand the basics of React Hooks (useState and useEffect).\n- Learn the fundamentals of React Router for navigation.\n- Get a high-level conceptual overview of Redux for state management.\n\nTime Allocation (Total: 1.5 hours / 90 minutes):\n- 00:00 - 00:35 (35 minutes): Introduction to React Hooks. Focus on useState for local component state and useEffect for handling side effects.\n- 00:35 - 01:05 (30 minutes): Introduction to React Router. Learn how to set up basic routing between multiple pages using BrowserRouter, Routes, and Route.\n- 01:05 - 01:20 (15 minutes): Conceptual overview of Redux. Understand the store, actions, and reducers for global state management.\n- 01:20 - 01:30 (10 minutes): Revision and Self-Assessment. Review code snippets written today and test your understanding of Hooks and Routing.\n\nPractical Exercises:\n- Build a mini component using useState to create a simple interactive counter and useEffect to update the document title.\n- Set up a basic two-page React Router navigation setup between a Home page and an About page.\n\nRevision & Self-Assessment:\n- Quickly review the syntax for useState and useEffect.\n- Ask yourself: Can I explain the difference between local state (Hooks) and global state (Redux)? Do I know how to navigate between pages using React Router?"
+      }
+    },
+    {
+      "name": "create past goal",
+      "request": {
+        "method": "POST",
+        "path": "/goals",
+        "body": {
+          "subject": "React (past)",
+          "topics": [
+            "Hooks",
+            "Routing",
+            "Redux"
+          ],
+          "deadline": "2026-12-09",
+          "hoursPerDay": 1.5,
+          "proficiency": "Beginner"
+        }
+      },
+      "status": 201,
+      "response": {
+        "subject": "React (past)",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2026-12-09T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner",
+        "status": "active",
+        "_id": "6b1acfecd9c0f9d96a988284",
+        "createdAt": "2026-12-10T16:14:36.542Z",
+        "updatedAt": "2026-12-10T16:14:36.542Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "preview past deadline (expect 400)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "6b1acfecd9c0f9d96a988284"
+        }
+      },
+      "status": 400,
+      "response": {
+        "error": "The goal deadline has already passed"
+      }
+    },
+    {
+      "name": "create 31-day goal",
+      "request": {
+        "method": "POST",
+        "path": "/goals",
+        "body": {
+          "subject": "React (31 days)",
+          "topics": [
+            "Hooks",
+            "Routing",
+            "Redux"
+          ],
+          "deadline": "2027-01-09",
+          "hoursPerDay": 1.5,
+          "proficiency": "Beginner"
+        }
+      },
+      "status": 201,
+      "response": {
+        "subject": "React (31 days)",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2027-01-09T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner",
+        "status": "active",
+        "_id": "6b1acfecd9c0f9d96a988287",
+        "createdAt": "2026-12-10T16:14:36.557Z",
+        "updatedAt": "2026-12-10T16:14:36.557Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "preview over 30 days (expect 400)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "6b1acfecd9c0f9d96a988287"
+        }
+      },
+      "status": 400,
+      "response": {
+        "error": "AI plans support at most 30 days; this goal needs 31"
+      }
+    },
+    {
+      "name": "confirm preview (expect 201, source ai)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/confirm",
+        "body": {
+          "goalId": "6b1acfe2d9c0f9d96a98827b",
+          "goalVersion": "2026-12-10T16:14:26.753Z",
+          "generatedPlan": "Day 1: 2026-12-10\nLearning Objectives: Understand foundational React state concepts and master basic React Hooks (useState and useEffect).\nTime Allocation:\n- 0:00 - 0:30: Introduction to React state and the Rules of Hooks.\n- 0:30 - 1:00: Deep dive into useState and useEffect with practical examples.\n- 1:00 - 1:20: Practical Exercise: Build a simple counter and data-fetching component.\n- 1:20 - 1:30: Daily revision and self-assessment on basic hooks.\n\nDay 2: 2026-12-11\nLearning Objectives: Explore advanced built-in React Hooks (useContext and useReducer) for complex state management.\nTime Allocation:\n- 0:00 - 0:30: Learn how useContext solves prop drilling.\n- 0:30 - 1:00: Understand useReducer as an alternative to useState for complex logic.\n- 1:00 - 1:20: Practical Exercise: Create a theme switcher using useContext and a shopping cart state using useReducer.\n- 1:20 - 1:30: Daily revision and self-assessment on advanced hooks.\n\nDay 3: 2026-12-12\nLearning Objectives: Introduce Single Page Application routing using React Router (setup, routes, and links).\nTime Allocation:\n- 0:00 - 0:30: Understand client-side routing and install React Router.\n- 0:30 - 1:00: Configure BrowserRouter, Routes, Route, and Link components.\n- 1:00 - 1:20: Practical Exercise: Set up a multi-page layout with a Home, About, and Contact page.\n- 1:20 - 1:30: Daily revision and self-assessment on basic routing.\n\nDay 4: 2026-12-13\nLearning Objectives: Master global state management using Redux Toolkit (Store, Slices, and Async Thunks).\nTime Allocation:\n- 0:00 - 0:30: Introduction to Redux architecture and Redux Toolkit setup.\n- 0:30 - 1:00: Creating slices, reducers, and dispatching actions.\n- 1:00 - 1:20: Practical Exercise: Build a global todo list utilizing Redux Toolkit store and useDispatch/useSelector hooks.\n- 1:20 - 1:30: Daily revision and self-assessment on Redux fundamentals.\n\nDay 5: 2026-12-14\nLearning Objectives: Comprehensive review, integration of Hooks, Routing, and Redux, and final self-assessment.\nTime Allocation:\n- 0:00 - 0:30: Review core concepts of Hooks, React Router, and Redux Toolkit.\n- 0:30 - 1:00: Final Integration Exercise: Review and refactor previous code snippets to ensure best practices.\n- 1:00 - 1:30: Final self-assessment quiz and wrap-up of the entire 5-day study plan.",
+          "previewId": "756248e9-f1b3-4209-a8d8-5ef245b6c666"
+        }
+      },
+      "status": 201,
+      "response": {
+        "goalId": "6b1acfe2d9c0f9d96a98827b",
+        "title": "AI Study Plan: React",
+        "generatedPlan": "Day 1: 2026-12-10\nLearning Objectives: Understand foundational React state concepts and master basic React Hooks (useState and useEffect).\nTime Allocation:\n- 0:00 - 0:30: Introduction to React state and the Rules of Hooks.\n- 0:30 - 1:00: Deep dive into useState and useEffect with practical examples.\n- 1:00 - 1:20: Practical Exercise: Build a simple counter and data-fetching component.\n- 1:20 - 1:30: Daily revision and self-assessment on basic hooks.\n\nDay 2: 2026-12-11\nLearning Objectives: Explore advanced built-in React Hooks (useContext and useReducer) for complex state management.\nTime Allocation:\n- 0:00 - 0:30: Learn how useContext solves prop drilling.\n- 0:30 - 1:00: Understand useReducer as an alternative to useState for complex logic.\n- 1:00 - 1:20: Practical Exercise: Create a theme switcher using useContext and a shopping cart state using useReducer.\n- 1:20 - 1:30: Daily revision and self-assessment on advanced hooks.\n\nDay 3: 2026-12-12\nLearning Objectives: Introduce Single Page Application routing using React Router (setup, routes, and links).\nTime Allocation:\n- 0:00 - 0:30: Understand client-side routing and install React Router.\n- 0:30 - 1:00: Configure BrowserRouter, Routes, Route, and Link components.\n- 1:00 - 1:20: Practical Exercise: Set up a multi-page layout with a Home, About, and Contact page.\n- 1:20 - 1:30: Daily revision and self-assessment on basic routing.\n\nDay 4: 2026-12-13\nLearning Objectives: Master global state management using Redux Toolkit (Store, Slices, and Async Thunks).\nTime Allocation:\n- 0:00 - 0:30: Introduction to Redux architecture and Redux Toolkit setup.\n- 0:30 - 1:00: Creating slices, reducers, and dispatching actions.\n- 1:00 - 1:20: Practical Exercise: Build a global todo list utilizing Redux Toolkit store and useDispatch/useSelector hooks.\n- 1:20 - 1:30: Daily revision and self-assessment on Redux fundamentals.\n\nDay 5: 2026-12-14\nLearning Objectives: Comprehensive review, integration of Hooks, Routing, and Redux, and final self-assessment.\nTime Allocation:\n- 0:00 - 0:30: Review core concepts of Hooks, React Router, and Redux Toolkit.\n- 0:30 - 1:00: Final Integration Exercise: Review and refactor previous code snippets to ensure best practices.\n- 1:00 - 1:30: Final self-assessment quiz and wrap-up of the entire 5-day study plan.",
+        "source": "ai",
+        "previewId": "756248e9-f1b3-4209-a8d8-5ef245b6c666",
+        "tasks": [],
+        "_id": "6b1acfecd9c0f9d96a98828b",
+        "createdAt": "2026-12-10T16:14:36.567Z",
+        "updatedAt": "2026-12-10T16:14:36.567Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "confirm same preview again (expect 409)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/confirm",
+        "body": {
+          "goalId": "6b1acfe2d9c0f9d96a98827b",
+          "goalVersion": "2026-12-10T16:14:26.753Z",
+          "generatedPlan": "Day 1: 2026-12-10\nLearning Objectives: Understand foundational React state concepts and master basic React Hooks (useState and useEffect).\nTime Allocation:\n- 0:00 - 0:30: Introduction to React state and the Rules of Hooks.\n- 0:30 - 1:00: Deep dive into useState and useEffect with practical examples.\n- 1:00 - 1:20: Practical Exercise: Build a simple counter and data-fetching component.\n- 1:20 - 1:30: Daily revision and self-assessment on basic hooks.\n\nDay 2: 2026-12-11\nLearning Objectives: Explore advanced built-in React Hooks (useContext and useReducer) for complex state management.\nTime Allocation:\n- 0:00 - 0:30: Learn how useContext solves prop drilling.\n- 0:30 - 1:00: Understand useReducer as an alternative to useState for complex logic.\n- 1:00 - 1:20: Practical Exercise: Create a theme switcher using useContext and a shopping cart state using useReducer.\n- 1:20 - 1:30: Daily revision and self-assessment on advanced hooks.\n\nDay 3: 2026-12-12\nLearning Objectives: Introduce Single Page Application routing using React Router (setup, routes, and links).\nTime Allocation:\n- 0:00 - 0:30: Understand client-side routing and install React Router.\n- 0:30 - 1:00: Configure BrowserRouter, Routes, Route, and Link components.\n- 1:00 - 1:20: Practical Exercise: Set up a multi-page layout with a Home, About, and Contact page.\n- 1:20 - 1:30: Daily revision and self-assessment on basic routing.\n\nDay 4: 2026-12-13\nLearning Objectives: Master global state management using Redux Toolkit (Store, Slices, and Async Thunks).\nTime Allocation:\n- 0:00 - 0:30: Introduction to Redux architecture and Redux Toolkit setup.\n- 0:30 - 1:00: Creating slices, reducers, and dispatching actions.\n- 1:00 - 1:20: Practical Exercise: Build a global todo list utilizing Redux Toolkit store and useDispatch/useSelector hooks.\n- 1:20 - 1:30: Daily revision and self-assessment on Redux fundamentals.\n\nDay 5: 2026-12-14\nLearning Objectives: Comprehensive review, integration of Hooks, Routing, and Redux, and final self-assessment.\nTime Allocation:\n- 0:00 - 0:30: Review core concepts of Hooks, React Router, and Redux Toolkit.\n- 0:30 - 1:00: Final Integration Exercise: Review and refactor previous code snippets to ensure best practices.\n- 1:00 - 1:30: Final self-assessment quiz and wrap-up of the entire 5-day study plan.",
+          "previewId": "756248e9-f1b3-4209-a8d8-5ef245b6c666"
+        }
+      },
+      "status": 409,
+      "response": {
+        "error": "This preview has already been saved"
+      }
+    },
+    {
+      "name": "preview again before edit",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "6b1acfe2d9c0f9d96a98827b"
+        }
+      },
+      "status": 200,
+      "response": {
+        "goalId": "6b1acfe2d9c0f9d96a98827b",
+        "days": 5,
+        "availableHours": 7.5,
+        "goalVersion": "2026-12-10T16:14:26.753Z",
+        "previewId": "89fa3a94-9460-4ecd-ba29-36c80019ebba",
+        "generatedPlan": "Day 1: 2026-12-10\nLearning Objectives: Understand React fundamentals and foundational concepts of React Hooks (useState and useEffect).\nTime Allocation:\n- 0:00 - 0:30 (30 mins): Review component lifecycle and introduction to React Hooks.\n- 0:30 - 1:00 (30 mins): Deep dive into useState and useEffect with simple examples.\n- 1:00 - 1:25 (25 mins): Practical Exercise: Build a counter component with state and a data-fetching effect using useEffect.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 2: 2026-12-11\nLearning Objectives: Master advanced built-in Hooks (useContext and useReducer) for state management.\nTime Allocation:\n- 0:00 - 0:25 (25 mins): Learn how to avoid prop drilling using useContext.\n- 0:25 - 0:55 (30 mins): Understand complex state logic using useReducer.\n- 0:55 - 1:25 (30 mins): Practical Exercise: Create a theme switcher using useContext and a shopping cart counter using useReducer.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 3: 2026-12-12\nLearning Objectives: Introduction to Single Page Applications (SPAs) and React Router fundamentals (Routes, Route, Link).\nTime Allocation:\n- 0:00 - 0:25 (25 mins): Overview of client-side routing vs server-side routing. Setup react-router-dom.\n- 0:25 - 0:55 (30 mins): Explore navigation, dynamic route parameters, and nested routes.\n- 0:55 - 1:25 (30 mins): Practical Exercise: Build a multi-page website (Home, About, Profile with dynamic user ID parameter) using React Router.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 4: 2026-12-13\nLearning Objectives: Understand global state management with Redux Toolkit (Store, Slices, Actions, and Selectors).\nTime Allocation:\n- 0:00 - 0:25 (25 mins): Introduction to Redux core concepts and Redux Toolkit setup.\n- 0:25 - 0:55 (30 mins): Writing a Redux slice with reducers and exporting actions. Connecting Redux to React components using useSelector and useDispatch.\n- 0:55 - 1:25 (30 mins): Practical Exercise: Implement a global todo list application managed by Redux Toolkit.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 5: 2026-12-14\nLearning Objectives: Comprehensive review, integration of Hooks, Routing, and Redux, and final self-assessment.\nTime Allocation:\n- 0:00 - 0:35 (35 mins): Comprehensive revision of Hooks, Routing, and Redux core concepts.\n- 0:35 - 1:00 (25 mins): Review practical exercises from previous days and clarify tricky edge cases.\n- 1:00 - 1:25 (25 mins): Final integrative mini-project exercise: A protected route dashboard that uses Redux for global user state and Hooks for local UI state.\n- 1:25 - 1:30 (5 mins): Final self-assessment quiz and wrap-up."
+      }
+    },
+    {
+      "name": "edit goal hoursPerDay",
+      "request": {
+        "method": "PATCH",
+        "path": "/goals/6b1acfe2d9c0f9d96a98827b",
+        "body": {
+          "hoursPerDay": 2
+        }
+      },
+      "status": 200,
+      "response": {
+        "_id": "6b1acfe2d9c0f9d96a98827b",
+        "subject": "React",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2026-12-14T00:00:00.000Z",
+        "hoursPerDay": 2,
+        "proficiency": "Beginner",
+        "status": "active",
+        "createdAt": "2026-12-10T16:14:26.753Z",
+        "updatedAt": "2026-12-10T16:14:40.478Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "confirm stale preview (expect 409)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/confirm",
+        "body": {
+          "goalId": "6b1acfe2d9c0f9d96a98827b",
+          "goalVersion": "2026-12-10T16:14:26.753Z",
+          "generatedPlan": "Day 1: 2026-12-10\nLearning Objectives: Understand React fundamentals and foundational concepts of React Hooks (useState and useEffect).\nTime Allocation:\n- 0:00 - 0:30 (30 mins): Review component lifecycle and introduction to React Hooks.\n- 0:30 - 1:00 (30 mins): Deep dive into useState and useEffect with simple examples.\n- 1:00 - 1:25 (25 mins): Practical Exercise: Build a counter component with state and a data-fetching effect using useEffect.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 2: 2026-12-11\nLearning Objectives: Master advanced built-in Hooks (useContext and useReducer) for state management.\nTime Allocation:\n- 0:00 - 0:25 (25 mins): Learn how to avoid prop drilling using useContext.\n- 0:25 - 0:55 (30 mins): Understand complex state logic using useReducer.\n- 0:55 - 1:25 (30 mins): Practical Exercise: Create a theme switcher using useContext and a shopping cart counter using useReducer.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 3: 2026-12-12\nLearning Objectives: Introduction to Single Page Applications (SPAs) and React Router fundamentals (Routes, Route, Link).\nTime Allocation:\n- 0:00 - 0:25 (25 mins): Overview of client-side routing vs server-side routing. Setup react-router-dom.\n- 0:25 - 0:55 (30 mins): Explore navigation, dynamic route parameters, and nested routes.\n- 0:55 - 1:25 (30 mins): Practical Exercise: Build a multi-page website (Home, About, Profile with dynamic user ID parameter) using React Router.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 4: 2026-12-13\nLearning Objectives: Understand global state management with Redux Toolkit (Store, Slices, Actions, and Selectors).\nTime Allocation:\n- 0:00 - 0:25 (25 mins): Introduction to Redux core concepts and Redux Toolkit setup.\n- 0:25 - 0:55 (30 mins): Writing a Redux slice with reducers and exporting actions. Connecting Redux to React components using useSelector and useDispatch.\n- 0:55 - 1:25 (30 mins): Practical Exercise: Implement a global todo list application managed by Redux Toolkit.\n- 1:25 - 1:30 (5 mins): Daily revision and self-assessment checklist.\n\nDay 5: 2026-12-14\nLearning Objectives: Comprehensive review, integration of Hooks, Routing, and Redux, and final self-assessment.\nTime Allocation:\n- 0:00 - 0:35 (35 mins): Comprehensive revision of Hooks, Routing, and Redux core concepts.\n- 0:35 - 1:00 (25 mins): Review practical exercises from previous days and clarify tricky edge cases.\n- 1:00 - 1:25 (25 mins): Final integrative mini-project exercise: A protected route dashboard that uses Redux for global user state and Hooks for local UI state.\n- 1:25 - 1:30 (5 mins): Final self-assessment quiz and wrap-up."
+        }
+      },
+      "status": 409,
+      "response": {
+        "error": "The goal changed after this preview. Generate a new preview."
+      }
+    },
+    {
+      "name": "preview invalid id (expect 400)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "not-an-id"
+        }
+      },
+      "status": 400,
+      "response": {
+        "error": "A valid goalId is required"
+      }
+    },
+    {
+      "name": "preview unknown id (expect 404)",
+      "request": {
+        "method": "POST",
+        "path": "/plans/preview",
+        "body": {
+          "goalId": "000000000000000000000000"
+        }
+      },
+      "status": 404,
+      "response": {
+        "error": "Study goal not found"
+      }
+    },
+    {
+      "name": "empty model answer",
+      "note": "Cannot be forced against live Gemini; covered by test/plans.api.test.js with a stub model."
+    }
+  ]
+}

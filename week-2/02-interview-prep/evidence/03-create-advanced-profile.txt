@@ -1,2 +1,2 @@
-{"role":"Frontend Developer","experienceLevel":"Advanced","topics":["JavaScript","React","browser APIs"],"_id":"6b1a77ee8458121eb330e90e","createdAt":"2026-12-10T09:59:10.506Z","updatedAt":"2026-12-10T09:59:10.506Z","__v":0}
+{"role":"Frontend Developer","experienceLevel":"Advanced","topics":["JavaScript","React","browser APIs"],"_id":"6b1acff0bc58575ef9e359bf","createdAt":"2026-12-10T16:14:40.667Z","updatedAt":"2026-12-10T16:14:40.667Z","__v":0}
 HTTP 201
