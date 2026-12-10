@@ -13,6 +13,9 @@ export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 function retryGroqPerMinuteLimit(error) {
   const status = error?.status ?? error?.response?.status;
   if (status === 429 && /per minute/i.test(String(error?.message))) return;
+  // Groq rejects a malformed tool call (tool_use_failed) for the whole
+  // request; a fresh attempt usually produces a valid call.
+  if (status === 400 && /tool_use_failed|tool call validation failed/i.test(String(error?.message))) return;
   throw error;
 }
 

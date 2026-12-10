@@ -15,7 +15,7 @@ Needs Node 22+ and MongoDB (local `mongod` or an Atlas URI).
 
 ```bash
 cd server
-cp .env.example .env       # set GEMINI_API_KEY and MONGO_URI
+cp .env.example .env       # set the LLM API key and MONGO_URI
 npm install
 npm run seed               # adds two sample profiles
 npm run dev                # http://localhost:8002
@@ -121,7 +121,7 @@ Status codes: 400 invalid body / invalid ObjectId / bad count / unknown rubric, 
 
 `npm test` result: 17 tests, 17 pass (see `evidence/test-output.txt`).
 
-Model quality (is the feedback actually accurate, are the Beginner questions easier) can only be judged with a live key. Run `npm run smoke` in `server/` with the server running; it saves every response to `evidence/`.
+Live responses for every acceptance request are in `evidence/` (`npm run smoke`): the Beginner and Advanced question sets differ in depth, the correct closure answer gets positive feedback, the incorrect one gets the misconception explained, and the "ignore the rubric" answer is graded Incorrect.
 
 ## What the model does vs what code and the database enforce
 

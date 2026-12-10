@@ -70,3 +70,14 @@ test("502 when the model fails", async () => {
   const { r } = await run(profile, [new Error("boom")]);
   assert.equal(r.status, 502);
 });
+
+test("links wrapped in citation marks or backticks still match retrieved URLs", async () => {
+  const { r } = await run(profile, [toolCall("tavily_search", { query: "x" }), "Source: 【https://example.com/jobs/backend】 and `https://example.com/jobs/backend`"]);
+  assert.ok(!r.body.response.includes("unverified"), r.body.response);
+});
+
+test("a cited link without the retrieved page's query string is not flagged", async () => {
+  const search = fakeSearchTool({ results: [{ url: "https://jobs.example.com/post/42?referral=similar", content: "Node.js" }] });
+  const { r } = await run(profile, [toolCall("tavily_search", { query: "x" }), "See https://jobs.example.com/post/42"], search);
+  assert.ok(!r.body.response.includes("unverified"), r.body.response);
+});

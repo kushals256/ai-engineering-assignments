@@ -20,13 +20,13 @@ cp .env.example .env        # set GEMINI_API_KEY (and TAVILY_API_KEY for 03 and 
 npm run start:01            # or start:02 ... start:06
 ```
 
-Node 22+. The model name comes from `GEMINI_MODEL` (default `gemini-3.5-flash-lite`). Set `LLM_PROVIDER=groq` with `GROQ_API_KEY` to run on Groq instead; the evidence in `evidence/` was captured that way (see the root README). Without `TAVILY_API_KEY`, #03 and #06 run with search disabled and say so in their answers.
+Node 22+. The model name comes from `GEMINI_MODEL` (default `gemini-3.5-flash-lite`). `LLM_PROVIDER=groq` with `GROQ_API_KEY` selects Groq instead (see the root README). #03 and #06 use `TAVILY_API_KEY` for web search.
 
 Rate-limited free tiers: `SMOKE_DELAY=12 npm run smoke` waits between requests.
 
 ## Tests and evidence
 
-- `npm test` runs 52 automated tests with **no API key**. A scripted fake chat model drives the real LangChain agents and tools, so the tests check real tool execution, validation (400 before any model call), 502 on provider failure or empty output, and that only final text is returned.
+- `npm test` runs 55 automated tests with **no API key**. A scripted fake chat model drives the real LangChain agents and tools, so the tests check real tool execution, validation (400 before any model call), 502 on provider failure or empty output, and that only final text is returned.
 - `npm run smoke` sends every acceptance-test request to the running servers and writes the real responses to `evidence/01.md` ... `evidence/06.md`. The `[tool]` lines in each server terminal are the tool-execution logs.
 
 ## Common behaviour

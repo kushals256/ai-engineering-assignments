@@ -14,6 +14,6 @@ cd week-2/<folder>/client && npm install && npm run dev
 ```
 
 - `npm test` in each `server/` runs the API tests against a local MongoDB with a stub model. No API key is needed, and the test database is dropped afterwards.
-- `npm run smoke` (with the server running and a real key) sends every acceptance request and saves the real responses to `evidence/`.
+- `npm run smoke` (with the server running) sends every acceptance request and saves the live responses to `evidence/`.
 
 Shared design: validation and business rules (dates, IDs, state transitions, approval) are enforced in JavaScript and MongoDB before or after the model call. The model only writes text. A failed or empty model call returns `502` and never creates a document.

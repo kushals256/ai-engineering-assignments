@@ -1,6 +1,6 @@
 # 04 - AI University Helpdesk Agent
 
-An agent with one custom tool, `get_university_information`, built with LangChain `tool()` and a Zod schema. No Tavily.
+An agent with one custom tool, `get_university_information`, built with LangChain `tool()` and a Zod schema. University facts come only from this tool (no web search), as the assignment requires.
 
 Run: `npm run start:04` (port 3004). Check the tool without AI: `node 04-university-helpdesk/tool-check.js`.
 

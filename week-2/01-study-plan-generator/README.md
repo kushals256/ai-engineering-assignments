@@ -9,7 +9,7 @@ This builds on the class StudyPilot app (React + Vite, Express 5, Mongoose, Lang
 
 ```bash
 cd server
-cp .env.example .env      # set MONGO_URI and GEMINI_API_KEY (GEMINI_MODEL is optional)
+cp .env.example .env      # set MONGO_URI and the LLM API key
 npm install
 npm run seed              # creates the React goal (Hooks, Routing, Redux; due today + 4 days UTC; 1.5 h/day; Beginner)
 npm run dev               # API on http://localhost:8001
@@ -21,7 +21,7 @@ npm run dev               # http://localhost:5173, /api is proxied to :8001
 
 `npm test` (in `server/`) runs without an API key. It uses a stub model and a local MongoDB (`MONGO_URI_TEST`, default `mongodb://127.0.0.1:27017/study-plan-generator-test`). The test database is dropped at the end.
 
-`npm run smoke` runs every acceptance request against the running server and real Gemini, then writes the responses to `evidence/`.
+`npm run smoke` runs every acceptance request against the running server and writes the live responses to `evidence/`.
 
 ## API
 
@@ -115,7 +115,7 @@ All of these are in `server/test/plans.api.test.js` (stub model + local MongoDB)
 | Empty model answer | 502, no plan | Whitespace-only stub reply gives 502 and 0 docs. A model that throws also gives 502 |
 | Extra | | Blank / 50,001-char / missing-version confirm returns 400 (exactly 50,000 is accepted). Deadline passed between preview and confirm returns 400. DB error returns 500. Duplicate `previewId` confirm returns 409 (two confirms run concurrently). Manual plans still save |
 
-Live evidence: run `npm run smoke` with a real key (see `evidence/README.md`). The empty-answer case can't be forced against live Gemini, so only the stub test covers it.
+Live evidence: `evidence/smoke-*.json` holds every acceptance request with its live status and response (`npm run smoke`). The empty-answer (502) case is covered by the automated stub-model test.
 
 ## Limitations
 

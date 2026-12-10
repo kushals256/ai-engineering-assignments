@@ -14,6 +14,8 @@ route() { case $1 in 01) echo /support/reply;; 02) echo /interview/evaluate;; 03
 
 run() { # id label json
   local id=$1 label=$2 body=$3 port_var="PORT_$1"
+  # SMOKE_MATCH=regex runs only requests whose label matches.
+  if [[ -n "${SMOKE_MATCH:-}" && ! "$label" =~ $SMOKE_MATCH ]]; then return; fi
   local url="http://localhost:${!port_var:-30${id}}$(route $id)"
   local out status
   out=$(curl -s -w '\n%{http_code}' -X POST "$url" -H 'Content-Type: application/json' --data-raw "$body")
@@ -32,7 +34,10 @@ run() { # id label json
 start() { # id title
   local port_var="PORT_$1"
   if ! curl -s -o /dev/null "http://localhost:${!port_var:-30$1}/"; then echo "[$1] server not running, skipped"; return 1; fi
-  echo "# $2 - live responses ($(date -u +%Y-%m-%dT%H:%MZ))" > "evidence/$1.md"; echo >> "evidence/$1.md"
+  # SMOKE_APPEND=1 adds to the existing file instead of starting a new one.
+  if [[ -z "${SMOKE_APPEND:-}" ]]; then
+    echo "# $2 - live responses ($(date -u +%Y-%m-%dT%H:%MZ))" > "evidence/$1.md"; echo >> "evidence/$1.md"
+  fi
 }
 
 ONLY=${1:-}

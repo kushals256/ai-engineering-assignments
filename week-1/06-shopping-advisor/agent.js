@@ -29,7 +29,7 @@ without tools. Keep replies concise, plain text, and end recommendations with a 
 `.trim();
 
 export function createSearchTool() {
-  return new TavilySearch({ maxResults: 5, topic: "general", searchDepth: "basic" });
+  return new TavilySearch({ maxResults: 3, topic: "general", searchDepth: "basic" });
 }
 
 export function createShoppingAgent({ llm, searchTool = createSearchTool(), tools = storeTools }) {

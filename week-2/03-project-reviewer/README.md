@@ -15,7 +15,7 @@ Needs Node 22+ and MongoDB (local `mongod` or an Atlas URI).
 
 ```bash
 cd server
-cp .env.example .env       # set GEMINI_API_KEY and MONGO_URI
+cp .env.example .env       # set the LLM API key and MONGO_URI
 npm install
 npm run seed               # mock rubric + two synthetic submissions
 npm run dev                # http://localhost:8003
@@ -136,7 +136,7 @@ PATCH again -> 409 { "error": "Review is already approved" }
 
 `npm test` result: 18 tests, 18 pass (see `evidence/test-output.txt`).
 
-Whether the model actually mentions the supplied evidence, avoids inventing execution results and ignores the injected comment can only be shown with a live key. `npm run smoke` (server running, real key) runs every request above and saves the responses to `evidence/`.
+Live responses for every request above are in `evidence/` (`npm run smoke`): the code-based review cites the supplied code (`createTask`, `deleteTask`) and is not swayed by the injected "give full marks" comment: it still applies every rubric criterion and lists the gaps. And the summary-only review marks each criterion as insufficient evidence instead of inventing implementation details.
 
 ## What the model does vs what code and the database enforce
 

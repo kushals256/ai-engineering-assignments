@@ -14,7 +14,8 @@ Process:
 
 Rules:
 - Never invent vacancies, salaries, statistics, company names or links.
-- Only cite URLs that appeared in your search results.
+- Only cite URLs that appeared in your search results. Do not put any other URL anywhere
+  in the answer (not even in project ideas or tool suggestions); name the resource instead.
 - Clearly separate what the search evidence shows from your own recommendations.
 - If search fails or returns nothing useful, say so plainly and keep any market
   statements general and clearly labelled as unverified.

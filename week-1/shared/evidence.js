@@ -1,9 +1,13 @@
 import { messageText } from "./text.js";
 
-const URL_PATTERN = /https?:\/\/[^\s"'<>)\]]+/g;
+// Stops at whitespace, quotes, brackets, backticks and the 【】 citation
+// marks some models wrap around links.
+const URL_PATTERN = /https?:\/\/[^\s"'<>)\]`【】]+/g;
 
+// Query strings and #fragments (tracking/referral parameters) are ignored, so
+// a cited link matches the retrieved page it points to.
 function normalizeUrl(url) {
-  return url.replace(/[.,;:]+$/, "").replace(/\/$/, "");
+  return url.replace(/[.,;:!?*]+$/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
 }
 
 export function extractUrls(text) {

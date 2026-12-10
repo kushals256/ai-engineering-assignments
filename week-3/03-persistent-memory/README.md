@@ -4,12 +4,12 @@ The tutor from 01 with the `Map` replaced by MongoDB (Mongoose). The chat contra
 
 ```bash
 npm install
-cp .env.example .env      # GEMINI_API_KEY, MONGO_URI
+cp .env.example .env      # LLM API key, MONGO_URI
 npm run seed              # optional: two synthetic conversations
 npm start                 # http://localhost:8103
 npm test                  # 12 tests against local mongod (test DB is dropped afterwards)
 npm run trace -- --stub   # restart demo without Gemini
-npm run trace             # restart demo with real Gemini
+npm run trace             # restart demo with live model (evidence/restart-trace-live.txt)
 ```
 
 ## Data
@@ -61,7 +61,7 @@ Error mapping: history read fails -> `500` before any model call; model fails or
 |---|---|
 | Fresh ID, first turn | 1 conversation, 2 messages |
 | Second turn | Same metadata and title, 4 messages, `updatedAt` bumped |
-| Restart and reuse ID | New app instance; stored history is in the model input (`evidence/restart-trace-stub.txt` too) |
+| Restart and reuse ID | New app instance; stored history is in the model input (`evidence/restart-trace-live.txt`) |
 | Different ID | No messages from the first conversation |
 | List | Correct titles, latest activity first |
 | Read existing / unknown | Ordered messages / `404` |

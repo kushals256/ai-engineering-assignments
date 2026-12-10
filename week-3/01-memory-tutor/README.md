@@ -13,11 +13,11 @@ Express + LangChain `ChatGoogle`. Three milestones live side by side, so you can
 
 ```bash
 npm install
-cp .env.example .env      # GEMINI_API_KEY
+cp .env.example .env      # LLM API key
 npm start                 # http://localhost:8101
 npm test                  # 20 tests, no key needed
 npm run trace -- --stub   # prints model input at every stage without calling Gemini
-npm run trace             # same, with real Gemini replies (save the output as evidence)
+npm run trace             # same, with live model replies (evidence/trace-live.txt)
 ```
 
 ```http
@@ -33,13 +33,13 @@ POST /api/tutor/chat
 - `services/llm.service.js`: invokes the model, extracts text, rejects empty output, and optionally traces the input (`TRACE_MODEL_INPUT=1`).
 - `controllers/tutor.controller.js`: validation and message assembly. The current prompt is added to this request's messages only. Both messages are stored after success, so the prompt is never duplicated and a failure leaves no half-turn.
 
-## What the trace shows (`evidence/trace-stub.txt`)
+## What the trace shows (`evidence/trace-live.txt`, `evidence/trace-stub.txt`)
 
 1. Stateless: the second question arrives with no earlier messages, so the model cannot know the preferred language.
 2. Global array: "Chat B" receives Chat A's "my preferred language is JavaScript". This is a cross-conversation leak, and the reason a single global array is unsafe.
 3. Map: chat-a's input holds only chat-a messages. After `DELETE chat-a`, chat-a starts empty while chat-b still has its history.
 
-The stub trace shows only how the context is put together; its replies are echoes, not AI output. Run `npm run trace` with a key to capture real replies.
+`evidence/trace-live.txt` is the same run with live model replies: in stage 1 the model cannot recall the language, in stage 2 chat B is answered from the shared history, and in stage 3 each chat recalls only its own preference until it is cleared.
 
 ## Acceptance tests (automated in `test/tutor.api.test.js`)
 
