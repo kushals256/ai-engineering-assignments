@@ -1,0 +1,79 @@
+
+> trace
+> node scripts/trace-demo.js
+
+
+=== Stage 1: stateless (groq, openai/gpt-oss-120b) ===
+[model input] stateless: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+<- HTTP 200 {"response":"Got it! I’ll use JavaScript for all the code examples we go through from now on. If you ever want to see something in another language, just let me
+
+[model input] stateless: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Which language do I prefer?"
+<- HTTP 200 {"response":"I’m sorry, but I don’t have any information about which programming language you prefer. If you let me know your preference, I can tailor examples 
+
+=== Stage 2: one global array (two different 'chats' share it) ===
+[model input] global-array: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Chat A: my preferred language is JavaScript."
+<- HTTP 200 {"response":"Got it—your preferred language is **JavaScript**. 😊  \n\nWhat would you like to explore today?  \n- Basics (variables, loops, functions)  \n- Work
+
+[model input] global-array: 4 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Chat A: my preferred language is JavaScript."
+  2. assistant "Got it—your preferred language is **JavaScript**. 😊  \n\nWhat would you"...
+  3. user      "Chat B: my preferred language is Python."
+<- HTTP 200 {"response":"Got it—your current preferred language is **Python**. 🐍  \n\nWhat would you like to dive into today?\n\n- Core basics (variables, loops, functions
+
+[model input] global-array: 6 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Chat A: my preferred language is JavaScript."
+  2. assistant "Got it—your preferred language is **JavaScript**. 😊  \n\nWhat would you"...
+  3. user      "Chat B: my preferred language is Python."
+  4. assistant "Got it—your current preferred language is **Python**. 🐍  \n\nWhat would"...
+  5. user      "Chat B: which language do I prefer?"
+<- HTTP 200 {"response":"You said in **Chat B** that your preferred language is **Python**.","sharedHistoryLength":6}
+
+=== Stage 3: Map keyed by conversation ID ===
+[model input] conversation chat-a: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+<- HTTP 200 {"conversationId":"chat-a","response":"Got it—JavaScript is your language of choice! 🎉  \n\nWhenever you need an explanation, example, or help debugging, just 
+
+[model input] conversation chat-b: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is Python."
+<- HTTP 200 {"conversationId":"chat-b","response":"Got it—Python is your preferred language! I’ll use Python for any code examples we go through from now on. If you ever wa
+
+[model input] conversation chat-a: 4 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is JavaScript."
+  2. assistant "Got it—JavaScript is your language of choice! 🎉  \n\nWhenever you need "...
+  3. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"chat-a","response":"You mentioned that your preferred language is **JavaScript**."}
+
+[model input] conversation chat-b: 4 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is Python."
+  2. assistant "Got it—Python is your preferred language! I’ll use Python for any code"...
+  3. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"chat-b","response":"You mentioned that your preferred language is **Python**."}
+
+(cleared chat-a)
+
+[model input] conversation chat-a: 2 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "Which language do I prefer?"
+<- HTTP 200 {"conversationId":"chat-a","response":"I’m not sure which programming language you prefer—I don’t have that information from our earlier conversation. If you le
+
+[model input] conversation chat-b: 6 messages
+  0. system    "You are CodeTutor, a patient programming tutor for beginners.\n\n- Expla"...
+  1. user      "My preferred language is Python."
+  2. assistant "Got it—Python is your preferred language! I’ll use Python for any code"...
+  3. user      "Which language do I prefer?"
+  4. assistant "You mentioned that your preferred language is **Python**."
+  5. user      "Simplify your previous answer."
+<- HTTP 200 {"conversationId":"chat-b","response":"You prefer **Python**."}
+

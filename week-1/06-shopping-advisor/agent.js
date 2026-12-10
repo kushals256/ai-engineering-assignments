@@ -33,5 +33,8 @@ export function createSearchTool() {
 }
 
 export function createShoppingAgent({ llm, searchTool = createSearchTool(), tools = storeTools }) {
-  return createAgent({ model: llm, tools: [...tools, searchTool], systemPrompt: SHOPPING_SYSTEM_PROMPT });
+  const systemPrompt = searchTool
+    ? SHOPPING_SYSTEM_PROMPT
+    : `${SHOPPING_SYSTEM_PROMPT}\n\nWeb search is NOT available in this run. For market or online-price questions, answer from store tools only and say external prices could not be checked. Do not cite URLs.`;
+  return createAgent({ model: llm, tools: searchTool ? [...tools, searchTool] : tools, systemPrompt });
 }

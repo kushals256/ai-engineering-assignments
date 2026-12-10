@@ -20,7 +20,7 @@ const post = async (path, body) => {
   console.log(`<- HTTP ${res.status} ${JSON.stringify(data).slice(0, 160)}\n`);
 };
 
-console.log(`\n=== Stage 1: stateless (${useStub ? "stub" : "Gemini"}) ===`);
+console.log(`\n=== Stage 1: stateless (${useStub ? "stub" : process.env.LLM_PROVIDER || "gemini"}) ===`);
 await post("/stateless", { prompt: "My preferred language is JavaScript." });
 await post("/stateless", { prompt: "Which language do I prefer?" });
 

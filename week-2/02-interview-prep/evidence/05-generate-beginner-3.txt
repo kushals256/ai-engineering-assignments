@@ -1,0 +1,2 @@
+{"profileId":"6b1a77ee8458121eb330e90c","questionCount":3,"questionsText":"1. In JavaScript, what is the difference between `let`, `const`, and `var` when declaring variables?  \n2. In React, what is the purpose of a component's `props` and how are they passed to a functional component?  \n3. What does the `fetch` API do in the browser, and how would you use it to retrieve JSON data from a URL?","_id":"6b1a77f68458121eb330e914","createdAt":"2026-12-10T09:59:18.966Z","updatedAt":"2026-12-10T09:59:18.966Z","__v":0}
+HTTP 201

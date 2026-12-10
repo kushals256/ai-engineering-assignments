@@ -1,0 +1,2 @@
+{"error":"Rubric not found"}
+HTTP 404

@@ -25,6 +25,8 @@ run() { # id label json
     echo '```json'; echo "${out%$'\n'*}"; echo '```'; echo
   } >> "evidence/$id.md"
   echo "[$id] $status  $label"
+  # SMOKE_DELAY=seconds paces requests for rate-limited free tiers.
+  sleep "${SMOKE_DELAY:-0}"
 }
 
 start() { # id title

@@ -6,43 +6,43 @@ TAP version 13
 # Subtest: returns only the generated text in response
 ok 1 - returns only the generated text in response
   ---
-  duration_ms: 42.083125
+  duration_ms: 50.292375
   type: 'test'
   ...
 # Subtest: prompt contains all four policies, the tone and a delimited complaint
 ok 2 - prompt contains all four policies, the tone and a delimited complaint
   ---
-  duration_ms: 4.101167
+  duration_ms: 6.371
   type: 'test'
   ...
 # Subtest: 400 for empty complaint and the model is never called
 ok 3 - 400 for empty complaint and the model is never called
   ---
-  duration_ms: 7.429416
+  duration_ms: 3.232833
   type: 'test'
   ...
 # Subtest: 400 for missing customerName and the model is never called
 ok 4 - 400 for missing customerName and the model is never called
   ---
-  duration_ms: 2.729667
+  duration_ms: 2.527583
   type: 'test'
   ...
 # Subtest: 400 for unsupported tone and the model is never called
 ok 5 - 400 for unsupported tone and the model is never called
   ---
-  duration_ms: 3.021959
+  duration_ms: 3.8925
   type: 'test'
   ...
 # Subtest: 400 for non-string complaint and the model is never called
 ok 6 - 400 for non-string complaint and the model is never called
   ---
-  duration_ms: 1.173834
+  duration_ms: 3.320167
   type: 'test'
   ...
 # Subtest: 400 for malformed JSON
 ok 7 - 400 for malformed JSON
   ---
-  duration_ms: 5.644334
+  duration_ms: 1.718875
   type: 'test'
   ...
 # Gemini call failed: network down
@@ -50,55 +50,55 @@ ok 7 - 400 for malformed JSON
 # Subtest: 502 when Gemini fails or returns empty text
 ok 8 - 502 when Gemini fails or returns empty text
   ---
-  duration_ms: 8.126708
+  duration_ms: 4.065833
   type: 'test'
   ...
 # Subtest: evaluates with system + user messages and returns text only
 ok 9 - evaluates with system + user messages and returns text only
   ---
-  duration_ms: 38.572459
+  duration_ms: 42.017709
   type: 'test'
   ...
 # Subtest: injection text stays inside the candidate_answer delimiters
 ok 10 - injection text stays inside the candidate_answer delimiters
   ---
-  duration_ms: 19.953958
+  duration_ms: 4.07825
   type: 'test'
   ...
 # Subtest: bonus: reference answer is included separately from the candidate answer
 ok 11 - bonus: reference answer is included separately from the candidate answer
   ---
-  duration_ms: 4.559292
+  duration_ms: 12.698833
   type: 'test'
   ...
 # Subtest: 400 for empty answer without calling the model
 ok 12 - 400 for empty answer without calling the model
   ---
-  duration_ms: 4.549
+  duration_ms: 2.93525
   type: 'test'
   ...
 # Subtest: 400 for whitespace answer without calling the model
 ok 13 - 400 for whitespace answer without calling the model
   ---
-  duration_ms: 4.7195
+  duration_ms: 3.906875
   type: 'test'
   ...
 # Subtest: 400 for missing topic without calling the model
 ok 14 - 400 for missing topic without calling the model
   ---
-  duration_ms: 3.681959
+  duration_ms: 6.324542
   type: 'test'
   ...
 # Subtest: 400 for bad difficulty without calling the model
 ok 15 - 400 for bad difficulty without calling the model
   ---
-  duration_ms: 1.76875
+  duration_ms: 2.342833
   type: 'test'
   ...
 # Subtest: 400 for blank reference answer without calling the model
 ok 16 - 400 for blank reference answer without calling the model
   ---
-  duration_ms: 1.320916
+  duration_ms: 2.072458
   type: 'test'
   ...
 # LangChain call failed: quota
@@ -106,7 +106,7 @@ ok 16 - 400 for blank reference answer without calling the model
 # Subtest: 502 on provider error and on empty output
 ok 17 - 502 on provider error and on empty output
   ---
-  duration_ms: 10.865833
+  duration_ms: 13.358834
   type: 'test'
   ...
 # [career] model requested tool tavily_search {"query":"backend developer fresher requirements India 2026"}
@@ -115,7 +115,7 @@ ok 17 - 502 on provider error and on empty output
 # Subtest: agent searches, then only the final text is returned
 ok 18 - agent searches, then only the final text is returned
   ---
-  duration_ms: 57.626542
+  duration_ms: 82.052333
   type: 'test'
   ...
 # [career] model requested tool tavily_search {"query":"x"}
@@ -124,7 +124,7 @@ ok 18 - agent searches, then only the final text is returned
 # Subtest: links that search never returned are flagged as unverified
 ok 19 - links that search never returned are flagged as unverified
   ---
-  duration_ms: 13.877083
+  duration_ms: 24.454834
   type: 'test'
   ...
 # [career] model requested tool tavily_search {"query":"x"}
@@ -133,14 +133,14 @@ ok 19 - links that search never returned are flagged as unverified
 # Subtest: search failure is disclosed
 ok 20 - search failure is disclosed
   ---
-  duration_ms: 14.149167
+  duration_ms: 10.846708
   type: 'test'
   ...
 # [career] searches=0 failed=0 urls=0
 # Subtest: answer without any search is disclosed
 ok 21 - answer without any search is disclosed
   ---
-  duration_ms: 26.58825
+  duration_ms: 7.138958
   type: 'test'
   ...
 # [career] model requested tool tavily_search {"query":"x"}
@@ -149,69 +149,69 @@ ok 21 - answer without any search is disclosed
 # Subtest: empty skills array is allowed and described as beginner; weeksAvailable bonus
 ok 22 - empty skills array is allowed and described as beginner; weeksAvailable bonus
   ---
-  duration_ms: 10.850375
+  duration_ms: 8.691791
   type: 'test'
   ...
 # Subtest: 400 for missing target role, no model call
 ok 23 - 400 for missing target role, no model call
   ---
-  duration_ms: 3.453625
+  duration_ms: 2.233458
   type: 'test'
   ...
 # Subtest: 400 for skills not an array, no model call
 ok 24 - 400 for skills not an array, no model call
   ---
-  duration_ms: 5.213417
+  duration_ms: 1.84475
   type: 'test'
   ...
 # Subtest: 400 for skills with a number, no model call
 ok 25 - 400 for skills with a number, no model call
   ---
-  duration_ms: 2.584625
+  duration_ms: 1.504292
   type: 'test'
   ...
 # Subtest: 400 for blank location, no model call
 ok 26 - 400 for blank location, no model call
   ---
-  duration_ms: 7.969125
+  duration_ms: 4.43775
   type: 'test'
   ...
 # Subtest: 400 for weeksAvailable out of range, no model call
 ok 27 - 400 for weeksAvailable out of range, no model call
   ---
-  duration_ms: 2.287458
+  duration_ms: 2.038708
   type: 'test'
   ...
 # [career] agent call failed: Error boom
 # Subtest: 502 when the model fails
 ok 28 - 502 when the model fails
   ---
-  duration_ms: 2.809458
+  duration_ms: 2.499167
   type: 'test'
   ...
 # [tool] get_university_information topic="attendance" found=true
 # Subtest: lookup normalizes case, spaces and common aliases
 ok 29 - lookup normalizes case, spaces and common aliases
   ---
-  duration_ms: 0.397375
+  duration_ms: 0.88725
   type: 'test'
   ...
 # Subtest: unknown topic returns a not-found result
 ok 30 - unknown topic returns a not-found result
   ---
-  duration_ms: 0.211667
+  duration_ms: 0.164875
   type: 'test'
   ...
 # Subtest: tool validates input with Zod
 ok 31 - tool validates input with Zod
   ---
-  duration_ms: 3.868416
+  duration_ms: 7.091083
   type: 'test'
   ...
 # Subtest: system prompt does not contain the policies (agent must use the tool)
 ok 32 - system prompt does not contain the policies (agent must use the tool)
   ---
-  duration_ms: 0.110417
+  duration_ms: 0.1395
   type: 'test'
   ...
 # [tool] get_university_information topic="attendance" found=true
@@ -220,7 +220,7 @@ ok 32 - system prompt does not contain the policies (agent must use the tool)
 # Subtest: agent executes the tool and the model sees the real policy
 ok 33 - agent executes the tool and the model sees the real policy
   ---
-  duration_ms: 65.488416
+  duration_ms: 88.177708
   type: 'test'
   ...
 # [tool] get_university_information topic="examination" found=true
@@ -232,7 +232,7 @@ ok 33 - agent executes the tool and the model sees the real policy
 # Subtest: multi-topic question: two tool executions
 ok 34 - multi-topic question: two tool executions
   ---
-  duration_ms: 11.908333
+  duration_ms: 16.799083
   type: 'test'
   ...
 # [helpdesk] agent call failed: Error x
@@ -240,7 +240,7 @@ ok 34 - multi-topic question: two tool executions
 # Subtest: 400 for missing prompt; 502 for model failure or empty answer
 ok 35 - 400 for missing prompt; 502 for model failure or empty answer
   ---
-  duration_ms: 35.1945
+  duration_ms: 12.203375
   type: 'test'
   ...
 # [tool] get_total_expenses {} -> {"currency":"INR","totalSpent":13500}
@@ -250,25 +250,25 @@ ok 35 - 400 for missing prompt; 502 for model failure or empty answer
 # Subtest: calculations match the reference table
 ok 36 - calculations match the reference table
   ---
-  duration_ms: 8.280708
+  duration_ms: 5.677583
   type: 'test'
   ...
 # Subtest: proposed INR 8,000 exceeds the budget by INR 1,500
 ok 37 - proposed INR 8,000 exceeds the budget by INR 1,500
   ---
-  duration_ms: 0.154583
+  duration_ms: 0.093541
   type: 'test'
   ...
 # Subtest: unknown category, empty data and over-budget cases
 ok 38 - unknown category, empty data and over-budget cases
   ---
-  duration_ms: 0.127291
+  duration_ms: 0.068583
   type: 'test'
   ...
 # Subtest: read-only tools never mutate the starter data
 ok 39 - read-only tools never mutate the starter data
   ---
-  duration_ms: 7.042208
+  duration_ms: 5.040333
   type: 'test'
   ...
 # [tool] get_expense_breakdown {} -> {"currency":"INR","categories":[{"category":"shopping","amount":5500},{"category":"entertainment","amount":2200},{"category":"food","amount":2200},{"category":"travel","amount":1800},{"category":"utilities","amount":1800}],"highest":["shopping"],"total":13500}
@@ -280,7 +280,7 @@ ok 39 - read-only tools never mutate the starter data
 # Subtest: combined question runs two tools; numbers reach the model from JavaScript
 ok 40 - combined question runs two tools; numbers reach the model from JavaScript
   ---
-  duration_ms: 82.267459
+  duration_ms: 91.318542
   type: 'test'
   ...
 # [expenses] model requested tool add_expense {"category":"food","amount":500}
@@ -288,7 +288,7 @@ ok 40 - combined question runs two tools; numbers reach the model from JavaScrip
 # Subtest: bonus: add_expense is not available without explicit authorization
 ok 41 - bonus: add_expense is not available without explicit authorization
   ---
-  duration_ms: 11.573959
+  duration_ms: 16.833666
   type: 'test'
   ...
 # [tool] add_expense {"category":"food","amount":500} -> {"added":true,"expense":{"id":11,"category":"food","amount":500},"budget":{"currency":"INR","monthlyBudget":20000,"totalSpent":14000,"remaining":6000}}
@@ -297,59 +297,66 @@ ok 41 - bonus: add_expense is not available without explicit authorization
 # Subtest: bonus: add_expense works with confirmAddExpense=true and validates amount
 ok 42 - bonus: add_expense works with confirmAddExpense=true and validates amount
   ---
-  duration_ms: 18.306875
+  duration_ms: 16.993584
   type: 'test'
   ...
 # [expenses] agent call failed: Error down
+# [tool] get_budget_status {"proposedAmount":null} -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500}
 # Subtest: 400 for bad input, 502 for failures
 ok 43 - 400 for bad input, 502 for failures
   ---
-  duration_ms: 10.659583
+  duration_ms: 10.945959
+  type: 'test'
+  ...
+# Subtest: budget tool treats proposedAmount null (sent by some models) as not given
+ok 44 - budget tool treats proposedAmount null (sent by some models) as not given
+  ---
+  duration_ms: 0.388667
   type: 'test'
   ...
 # Subtest: search_product: exact, case-insensitive, unknown and ambiguous
-ok 44 - search_product: exact, case-insensitive, unknown and ambiguous
+ok 45 - search_product: exact, case-insensitive, unknown and ambiguous
   ---
-  duration_ms: 0.516417
+  duration_ms: 0.513958
   type: 'test'
   ...
 # Subtest: filter: maxPrice is inclusive and out-of-stock items are flagged, not hidden
-ok 45 - filter: maxPrice is inclusive and out-of-stock items are flagged, not hidden
+ok 46 - filter: maxPrice is inclusive and out-of-stock items are flagged, not hidden
   ---
-  duration_ms: 0.38725
+  duration_ms: 0.391458
   type: 'test'
   ...
 # Subtest: filter: RAM comparison is numeric; accessories without RAM excluded by minRamGB
-ok 46 - filter: RAM comparison is numeric; accessories without RAM excluded by minRamGB
+ok 47 - filter: RAM comparison is numeric; accessories without RAM excluded by minRamGB
   ---
-  duration_ms: 0.083166
+  duration_ms: 0.08725
   type: 'test'
   ...
 # Subtest: check_stock: Dell Inspiron is out of stock
-ok 47 - check_stock: Dell Inspiron is out of stock
+ok 48 - check_stock: Dell Inspiron is out of stock
   ---
-  duration_ms: 0.052291
+  duration_ms: 0.051666
   type: 'test'
   ...
 # Subtest: bonus bundle: exact total and budget check
-ok 48 - bonus bundle: exact total and budget check
+ok 49 - bonus bundle: exact total and budget check
   ---
-  duration_ms: 0.158084
+  duration_ms: 0.152667
   type: 'test'
   ...
 # Subtest: tool schema rejects negative budgets
-ok 49 - tool schema rejects negative budgets
+ok 50 - tool schema rejects negative budgets
   ---
-  duration_ms: 1.058458
+  duration_ms: 1.08525
   type: 'test'
   ...
 # [tool] search_product {"productName":"MacBook Air"} -> {"found":true,"product":{"id":3,"name":"MacBook Air","category":"laptop","price":90000,"stock":3,"ram":"16GB","currency":"INR","ramGB":16,"inStock":true,"availability":"in stock (3 units)"}}
 # [shopping] model requested tool search_product {"productName":"MacBook Air"}
 # [shopping] tool result (search_product): {"found":true,"product":{"id":3,"name":"MacBook Air","category":"laptop","price":90000,"stock":3,"ram":"16GB","currency":"INR","ramGB":16,"inStock":true,"availa
 # Subtest: internal lookup does not touch web search
-ok 50 - internal lookup does not touch web search
+ok 51 - internal lookup does not touch web search
   ---
-  duration_ms: 73.3905
+  duration_ms: 63.268458
   type: 'test'
   ...
 # [tool] search_product {"productName":"ASUS Vivobook"} -> {"found":true,"product":{"id":2,"name":"ASUS Vivobook","category":"laptop","price":55000,"stock":5,"ram":"16GB","currency":"INR","ramGB":16,"inStock":true,"availability":"in stock (5 units)"}}
@@ -358,24 +365,24 @@ ok 50 - internal lookup does not touch web search
 # [shopping] model requested tool tavily_search {"query":"ASUS Vivobook 16GB price India"}
 # [shopping] tool result (tavily_search): {"results":[{"url":"https://shop.example.com/asus","content":"ASUS Vivobook 16GB INR 52,990"}]}
 # Subtest: comparison uses internal tool and Tavily; retrieved links are not flagged
-ok 51 - comparison uses internal tool and Tavily; retrieved links are not flagged
+ok 52 - comparison uses internal tool and Tavily; retrieved links are not flagged
   ---
-  duration_ms: 18.422125
+  duration_ms: 39.991
   type: 'test'
   ...
 # [shopping] agent call failed: Error x
 # Subtest: general question answered directly; 400 and 502 paths
-ok 52 - general question answered directly; 400 and 502 paths
+ok 53 - general question answered directly; 400 and 502 paths
   ---
-  duration_ms: 37.260292
+  duration_ms: 17.51675
   type: 'test'
   ...
-1..52
-# tests 52
+1..53
+# tests 53
 # suites 0
-# pass 52
+# pass 53
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 579.667792
+# duration_ms 637.251875

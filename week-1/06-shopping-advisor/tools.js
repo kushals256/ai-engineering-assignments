@@ -17,15 +17,15 @@ export const searchProductTool = tool(
 );
 
 export const filterProductsTool = tool(
-  async (input) => logged("filter_products", input, filterProducts(input)),
+  async (input) => logged("filter_products", input, filterProducts({ category: input.category, maxPrice: input.maxPrice ?? undefined, minRamGB: input.minRamGB ?? undefined })),
   {
     name: "filter_products",
     description:
       "Filter OUR store catalogue by category (laptop, accessories) with an optional inclusive maximum price in INR and optional minimum RAM in GB. Results include stock; out-of-stock items are included and flagged.",
     schema: z.object({
       category: z.string().min(1).max(50).describe("laptop or accessories"),
-      maxPrice: z.number().nonnegative().finite().optional().describe("Inclusive maximum price in INR"),
-      minRamGB: z.number().positive().max(1024).optional().describe("Minimum RAM in GB, e.g. 16"),
+      maxPrice: z.number().nonnegative().finite().nullable().optional().describe("Inclusive maximum price in INR"),
+      minRamGB: z.number().positive().max(1024).nullable().optional().describe("Minimum RAM in GB, e.g. 16"),
     }),
   },
 );
@@ -40,7 +40,7 @@ export const checkStockTool = tool(
 );
 
 export const bundlePriceTool = tool(
-  async (input) => logged("calculate_bundle_price", input, calculateBundle(input)),
+  async (input) => logged("calculate_bundle_price", input, calculateBundle({ items: input.items, budget: input.budget ?? undefined })),
   {
     name: "calculate_bundle_price",
     description: "Calculate the exact combined store price of several products with quantities and optionally compare with a budget in INR. Use this instead of adding prices yourself.",
@@ -49,7 +49,7 @@ export const bundlePriceTool = tool(
         .array(z.object({ productName: z.string().min(1).max(100), quantity: z.number().int().min(1).max(20) }))
         .min(1)
         .max(10),
-      budget: z.number().nonnegative().finite().optional(),
+      budget: z.number().nonnegative().finite().nullable().optional(),
     }),
   },
 );

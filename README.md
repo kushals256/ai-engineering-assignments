@@ -14,7 +14,15 @@ Submission repository for the AI Engineering course at Scaler School of Technolo
 - A Gemini API key (`GEMINI_API_KEY`), and a Tavily key for Week 1 #03 and #06
 - MongoDB for Weeks 2 and 3 (local `mongod` or Atlas)
 
-Copy each `.env.example` to `.env`. `.env` files are git-ignored and no keys are committed.
+Copy each `.env.example` to `.env`.
+
+### Model provider
+
+The code is written for Gemini (`ChatGoogle`, and the native `@google/genai` SDK in Week 1 #01), as taught in class. Every server can also run on Groq: set `LLM_PROVIDER=groq`, `GROQ_API_KEY` and `GROQ_MODEL` (default `openai/gpt-oss-120b`). Gemini stays the default.
+
+**The live evidence in this repo was captured with Groq (`openai/gpt-oss-120b`), because no Gemini key was available.** Prompts, tools, validation and storage are identical for both providers. In Week 1 #01 the Groq path sends the same prompts through LangChain `ChatGroq` instead of the Gemini SDK. Groq's free tier allows about 8,000 tokens per minute, so the Groq client retries per-minute rate limits with backoff.
+
+Tavily: no Tavily key was available for the evidence run. Week 1 #03 and #06 still run without one: search is disabled, and the answers say that market claims and online prices could not be verified. Add `TAVILY_API_KEY` to enable real search. `.env` files are git-ignored and no keys are committed.
 
 ## Tests
 

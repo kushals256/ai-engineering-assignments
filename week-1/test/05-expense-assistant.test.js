@@ -80,3 +80,8 @@ test("400 for bad input, 502 for failures", async () => {
   assert.equal((await ask({ prompt: "x", confirmAddExpense: "yes" }, [])).r.status, 400);
   assert.equal((await ask({ prompt: "x" }, [new Error("down")])).r.status, 502);
 });
+
+test("budget tool treats proposedAmount null (sent by some models) as not given", async () => {
+  const [, , , budget] = createExpenseTools(createExpenseStore());
+  assert.equal(JSON.parse(await budget.invoke({ proposedAmount: null })).remaining, 6500);
+});

@@ -36,13 +36,13 @@ export function createExpenseTools(store) {
   );
 
   const getBudget = tool(
-    async (input) => logged("get_budget_status", input, store.budgetStatus(input.proposedAmount)),
+    async (input) => logged("get_budget_status", input, store.budgetStatus(input.proposedAmount ?? undefined)),
     {
       name: "get_budget_status",
       description:
         "Get the monthly budget, total spent and remaining balance in INR. Pass proposedAmount to check whether an additional purchase fits; the result then includes remainingAfterProposed and exceedsBudgetBy.",
       schema: z.object({
-        proposedAmount: z.number().positive().finite().optional().describe("Optional extra spend in INR to evaluate"),
+        proposedAmount: z.number().positive().finite().nullable().optional().describe("Optional extra spend in INR to evaluate"),
       }),
     },
   );

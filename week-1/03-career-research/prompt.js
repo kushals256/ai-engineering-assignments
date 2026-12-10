@@ -29,6 +29,14 @@ Answer format (plain text, these headings in this order):
 6. Sources (URLs actually retrieved)
 `.trim();
 
+// Used when TAVILY_API_KEY is not configured: no tools are bound, so the model
+// must not try to call one, and must say its market view is unverified.
+export const CAREER_NO_SEARCH_NOTE = `
+IMPORTANT: web search is NOT available in this run. Do not call any tool.
+Start section 1 with "Live search was unavailable, so these are general, unverified
+observations." Do not cite any URLs; write "None (search unavailable)" under Sources.
+`.trim();
+
 export function buildCareerPrompt({ targetRole, currentSkills, experienceLevel, location, weeksAvailable }) {
   return `
 STUDENT PROFILE (data)

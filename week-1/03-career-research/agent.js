@@ -1,6 +1,6 @@
 import { createAgent } from "langchain";
 import { TavilySearch } from "@langchain/tavily";
-import { CAREER_SYSTEM_PROMPT } from "./prompt.js";
+import { CAREER_SYSTEM_PROMPT, CAREER_NO_SEARCH_NOTE } from "./prompt.js";
 
 // maxResults/topic/searchDepth control how search runs, not whether every
 // result is true.
@@ -9,5 +9,5 @@ export function createSearchTool() {
 }
 
 export function createCareerAgent({ llm, searchTool = createSearchTool() }) {
-  return createAgent({ model: llm, tools: [searchTool], systemPrompt: CAREER_SYSTEM_PROMPT });
+  return createAgent({ model: llm, tools: searchTool ? [searchTool] : [], systemPrompt: searchTool ? CAREER_SYSTEM_PROMPT : `${CAREER_SYSTEM_PROMPT}\n\n${CAREER_NO_SEARCH_NOTE}` });
 }

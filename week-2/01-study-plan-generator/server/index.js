@@ -5,7 +5,7 @@ import { createApp } from "./app.js";
 
 const port = process.env.PORT || 8001;
 try {
-  const llm = createLlm(); // fails fast if GEMINI_API_KEY is missing
+  const llm = createLlm(); // fails fast if the provider key is missing
   await connectDB();
   createApp({ llm }).listen(port, () => console.log("API listening on", port));
 } catch (err) {
